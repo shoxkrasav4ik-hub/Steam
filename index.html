@@ -1,0 +1,2728 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUSPLAY | Zamonaviy Gaming Store Platformasi</title>
+    
+    <!-- Google Fonts: Inter & Orbitron (Gaming sarlavhalar uchun) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons & FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    
+    <!-- Owl Carousel 2 CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. ASOSIY O'ZGARUVCHILAR VA DARK GAMING UI RANG PALITRASI (style.css)
+           ========================================================================== */
+        :root {
+            --bg-primary: #101410;
+            --bg-secondary: #16251b;
+            --bg-card: rgba(22, 37, 27, 0.72);
+            --bg-glass: rgba(16, 20, 16, 0.82);
+            --neon-green: #00ff66;
+            --neon-green-dim: rgba(0, 255, 102, 0.15);
+            --neon-green-glow: 0 0 18px rgba(0, 255, 102, 0.45);
+            --text-main: #f1f5f2;
+            --text-muted: #9eb3a4;
+            --border-glass: rgba(0, 255, 102, 0.22);
+            --danger-color: #ff3b5c;
+            --warning-color: #ffcc00;
+            --transition-smooth: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(0, 255, 102, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(22, 37, 27, 0.65) 0%, transparent 50%);
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0e0b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #233b2b;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+
+        /* ==========================================================================
+           2. LOADING SCREEN ANIMATSIYASI
+           ========================================================================== */
+        #loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-primary);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        .cyber-spinner {
+            width: 68px;
+            height: 68px;
+            border: 3px solid rgba(0, 255, 102, 0.15);
+            border-top: 3px solid var(--neon-green);
+            border-right: 3px solid var(--neon-green);
+            border-radius: 50%;
+            animation: spin 0.9s linear infinite;
+            box-shadow: var(--neon-green-glow);
+        }
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           3. GLASSMORPHISM NAVBAR
+           ========================================================================== */
+        .navbar-gaming {
+            background: rgba(16, 20, 16, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 12px 0;
+            transition: var(--transition-smooth);
+        }
+        .navbar-gaming.scrolled {
+            background: rgba(11, 15, 11, 0.96);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+        }
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff !important;
+            font-weight: 800;
+            font-size: 1.35rem;
+        }
+        .brand-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--neon-green), #00993d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #08120a;
+            font-size: 1.3rem;
+            box-shadow: var(--neon-green-glow);
+        }
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 8px 14px !important;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--neon-green) !important;
+            background: rgba(0, 255, 102, 0.08);
+        }
+        .nav-search-box {
+            position: relative;
+            width: 230px;
+        }
+        .nav-search-input {
+            background: rgba(22, 37, 27, 0.85);
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            color: #fff;
+            border-radius: 10px;
+            padding: 7px 36px 7px 14px;
+            font-size: 0.88rem;
+            width: 100%;
+            transition: var(--transition-smooth);
+        }
+        .nav-search-input:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.25);
+            background: #16251b;
+        }
+        .nav-search-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-green);
+            pointer-events: none;
+        }
+        .icon-action-btn {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+        .icon-action-btn:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            transform: translateY(-2px);
+            box-shadow: var(--neon-green-glow);
+        }
+        .badge-counter {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background: var(--neon-green);
+            color: #09130c;
+            font-weight: 800;
+            font-size: 0.7rem;
+            min-width: 19px;
+            height: 19px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 5px;
+            box-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
+        }
+
+        /* Neon Tugmalar */
+        .btn-neon {
+            background: linear-gradient(135deg, var(--neon-green), #00cc52);
+            color: #07120a;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 15px rgba(0, 255, 102, 0.28);
+        }
+        .btn-neon:hover {
+            background: #2bff80;
+            color: #050d07;
+            transform: translateY(-2px);
+            box-shadow: 0 0 22px rgba(0, 255, 102, 0.65);
+        }
+        .btn-outline-neon {
+            background: rgba(22, 37, 27, 0.6);
+            color: var(--neon-green);
+            border: 1px solid var(--neon-green);
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 9px 18px;
+            transition: var(--transition-smooth);
+        }
+        .btn-outline-neon:hover {
+            background: var(--neon-green);
+            color: #07120a;
+            box-shadow: var(--neon-green-glow);
+        }
+
+        /* ==========================================================================
+           4. HERO SECTION & CANVAS ANIMATED BACKGROUND
+           ========================================================================== */
+        .hero-section {
+            position: relative;
+            padding: 95px 0 50px;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        #hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+        .hero-slide-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            background: #121a14;
+            min-height: 460px;
+            display: flex;
+            align-items: flex-end;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+        }
+        .hero-bg-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 6s ease;
+        }
+        .hero-slide-card:hover .hero-bg-img {
+            transform: scale(1.04);
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(16, 20, 16, 0.96) 0%, rgba(16, 20, 16, 0.78) 48%, rgba(16, 20, 16, 0.18) 100%),
+                        linear-gradient(0deg, rgba(16, 20, 16, 0.95) 0%, transparent 45%);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 45px;
+            max-width: 640px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 255, 102, 0.18);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+        .hero-title {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 14px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+        .hero-desc {
+            color: #cddbd1;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+        .hero-price-tag {
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--neon-green);
+            text-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
+        }
+
+        /* Owl Carousel Custom Controls */
+        .owl-theme .owl-dots .owl-dot span {
+            background: #2b4233;
+            width: 24px;
+            height: 6px;
+            border-radius: 4px;
+            transition: var(--transition-smooth);
+        }
+        .owl-theme .owl-dots .owl-dot.active span,
+        .owl-theme .owl-dots .owl-dot:hover span {
+            background: var(--neon-green);
+            box-shadow: var(--neon-green-glow);
+            width: 36px;
+        }
+
+        /* ==========================================================================
+           5. SECTION HEADERS & CATEGORY PILLS
+           ========================================================================== */
+        .section-padding {
+            padding: 65px 0;
+        }
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-left: 4px solid var(--neon-green);
+            padding-left: 16px;
+        }
+        .section-title {
+            font-size: 1.65rem;
+            font-weight: 800;
+            margin: 0;
+            color: #fff;
+        }
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 3px 0 0;
+        }
+
+        .category-pills-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .cat-pill {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(0, 255, 102, 0.18);
+            color: var(--text-muted);
+            padding: 9px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cat-pill:hover {
+            border-color: var(--neon-green);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .cat-pill.active {
+            background: var(--neon-green);
+            color: #07120a;
+            border-color: var(--neon-green);
+            box-shadow: var(--neon-green-glow);
+        }
+
+        /* ==========================================================================
+           6. FILTER & SEARCH CONTROL BAR
+           ========================================================================== */
+        .filter-glass-bar {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 32px;
+        }
+        .form-control-gaming, .form-select-gaming {
+            background-color: #101712;
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            color: #fff;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.9rem;
+        }
+        .form-control-gaming:focus, .form-select-gaming:focus {
+            background-color: #131d16;
+            border-color: var(--neon-green);
+            color: #fff;
+            box-shadow: 0 0 12px rgba(0, 255, 102, 0.22);
+        }
+        .form-select-gaming option {
+            background: #101410;
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           7. GAME CARDS (STEAM STYLE + GLASSMORPHISM + HOVER LIFT)
+           ========================================================================== */
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(0, 255, 102, 0.16);
+            border-radius: 16px;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition-smooth);
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+        .game-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--neon-green);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 255, 102, 0.22);
+        }
+        .game-img-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0c120e;
+        }
+        .game-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .game-card:hover .game-img-wrapper img {
+            transform: scale(1.07);
+        }
+        .card-cat-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(16, 20, 16, 0.85);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--border-glass);
+            color: var(--neon-green);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+        .card-discount-badge {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: var(--neon-green);
+            color: #061209;
+            font-weight: 800;
+            font-size: 0.76rem;
+            padding: 3px 9px;
+            border-radius: 6px;
+        }
+        .wishlist-card-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(16, 20, 16, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            z-index: 2;
+        }
+        .wishlist-card-btn:hover, .wishlist-card-btn.active {
+            background: rgba(255, 59, 92, 0.2);
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+            transform: scale(1.1);
+        }
+        .game-card-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .game-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .game-title:hover {
+            color: var(--neon-green);
+        }
+        .game-meta-info {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            line-height: 1.45;
+        }
+        .game-stats-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            padding: 7px 10px;
+            background: rgba(16, 20, 16, 0.55);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        .star-rating {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+        .game-size-tag {
+            color: #b4c7ba;
+            font-weight: 500;
+        }
+        .game-price-row {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .price-value {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+        .price-free {
+            background: rgba(0, 255, 102, 0.14);
+            border: 1px solid rgba(0, 255, 102, 0.35);
+            color: var(--neon-green);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-right: 5px;
+        }
+        .card-actions-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .btn-card-cart {
+            background: linear-gradient(135deg, #1d3625, #16251b);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 9px;
+            transition: var(--transition-smooth);
+        }
+        .btn-card-cart:hover {
+            background: var(--neon-green);
+            color: #07120a;
+            box-shadow: var(--neon-green-glow);
+        }
+        .btn-card-details {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 9px;
+            transition: var(--transition-smooth);
+        }
+        .btn-card-details:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+        }
+
+        /* ==========================================================================
+           8. ABOUT & ANIMATED COUNTERS
+           ========================================================================== */
+        .about-glass-card {
+            background: linear-gradient(145deg, rgba(22, 37, 27, 0.85), rgba(16, 20, 16, 0.92));
+            border: 1px solid var(--border-glass);
+            border-radius: 22px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-box {
+            background: rgba(16, 20, 16, 0.7);
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            border-radius: 16px;
+            padding: 24px 18px;
+            text-align: center;
+            transition: var(--transition-smooth);
+        }
+        .stat-box:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-5px);
+            box-shadow: var(--neon-green-glow);
+        }
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--neon-green);
+        }
+
+        /* ==========================================================================
+           9. MODALS & OFFCANVAS CART/WISHLIST (STEAM DARK STYLE)
+           ========================================================================== */
+        .modal-content-gaming, .offcanvas-gaming {
+            background: #121914;
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            border-radius: 18px;
+        }
+        .offcanvas-gaming {
+            border-radius: 18px 0 0 18px;
+        }
+        .modal-header-gaming, .offcanvas-header-gaming {
+            border-bottom: 1px solid rgba(0, 255, 102, 0.18);
+            background: rgba(22, 37, 27, 0.6);
+        }
+        .sys-req-box {
+            background: rgba(16, 20, 16, 0.8);
+            border: 1px solid rgba(0, 255, 102, 0.15);
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 0.84rem;
+        }
+        .cart-item-row {
+            background: rgba(22, 37, 27, 0.55);
+            border: 1px solid rgba(0, 255, 102, 0.15);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .cart-item-img {
+            width: 78px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            border: 1px solid var(--neon-green);
+            background: transparent;
+            color: var(--neon-green);
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .qty-btn:hover {
+            background: var(--neon-green);
+            color: #08120a;
+        }
+
+        /* Toast Notification */
+        #custom-toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1090;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .gaming-toast {
+            background: rgba(16, 24, 18, 0.96);
+            border-left: 4px solid var(--neon-green);
+            border-top: 1px solid var(--border-glass);
+            border-right: 1px solid var(--border-glass);
+            border-bottom: 1px solid var(--border-glass);
+            color: #fff;
+            padding: 13px 18px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideInToast 0.35s ease;
+            min-width: 270px;
+        }
+        @keyframes slideInToast {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal-item.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: #0b0f0c;
+            border-top: 1px solid var(--border-glass);
+            padding: 55px 0 25px;
+        }
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .footer-link:hover {
+            color: var(--neon-green);
+        }
+
+        /* ==========================================================================
+           10. RESPONSIVE DIZAYN (responsive.css)
+           ========================================================================== */
+        @media (max-width: 991px) {
+            .nav-search-box {
+                width: 100%;
+                margin: 10px 0;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+            .hero-content {
+                padding: 30px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-slide-card {
+                min-height: 390px;
+            }
+            .hero-title {
+                font-size: 1.55rem;
+            }
+            .hero-desc {
+                font-size: 0.88rem;
+            }
+            .hero-content {
+                padding: 22px;
+            }
+            .section-title {
+                font-size: 1.35rem;
+            }
+            .about-glass-card {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div id="loader-wrapper">
+        <div class="cyber-spinner mb-3"></div>
+        <h5 class="brand-font text-white tracking-wider">NEXUS<span style="color: var(--neon-green);">PLAY</span></h5>
+        <small class="text-muted">O‘yinlar kutubxonasi yuklanmoqda...</small>
+    </div>
+
+    <!-- CUSTOM TOAST CONTAINER -->
+    <div id="custom-toast-container"></div>
+
+    <!-- ==========================================================================
+         1. NAVBAR
+         ========================================================================== -->
+    <nav class="navbar navbar-expand-xl navbar-dark navbar-gaming fixed-top">
+        <div class="container">
+            <!-- Steam uslubidagi Gaming Store Logotipi -->
+            <a class="navbar-brand brand-font" href="#home">
+                <div class="brand-icon-box">
+                    <i class="fa-brands fa-steam-symbol"></i>
+                </div>
+                <span>NEXUS<span style="color: var(--neon-green);">PLAY</span></span>
+            </a>
+
+            <!-- Mobile Action Icons & Toggler -->
+            <div class="d-flex align-items-center gap-2 d-xl-none">
+                <button class="icon-action-btn" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" title="Wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                    <span class="badge-counter wishlist-count-badge">0</span>
+                </button>
+                <button class="icon-action-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" title="Savatcha">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="badge-counter cart-count-badge">0</span>
+                </button>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nexusNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="nexusNavbar">
+                <ul class="navbar-nav mx-auto mb-2 mb-xl-0 gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#store-section">Store</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#categories-section">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#top-games-section">Top Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#new-releases-section">New Releases</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about-section">About</a></li>
+                </ul>
+
+                <div class="d-flex flex-column flex-xl-row align-items-stretch align-items-xl-center gap-3">
+                    <!-- Search Input -->
+                    <div class="nav-search-box">
+                        <input type="text" id="navbarSearchInput" class="nav-search-input" placeholder="O‘yin qidirish...">
+                        <i class="fa-solid fa-magnifying-glass nav-search-icon"></i>
+                    </div>
+
+                    <!-- Desktop Wishlist & Cart Icons -->
+                    <div class="d-none d-xl-flex align-items-center gap-2">
+                        <button class="icon-action-btn" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" title="Sevimlilar (Wishlist)">
+                            <i class="fa-regular fa-heart"></i>
+                            <span class="badge-counter wishlist-count-badge">0</span>
+                        </button>
+                        <button class="icon-action-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" title="Savatcha (Shopping Cart)">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span class="badge-counter cart-count-badge">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Login / Sign Up tugmalari -->
+                    <div id="authButtonsGroup" class="d-flex align-items-center gap-2">
+                        <button class="btn btn-outline-neon btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#authModal" onclick="switchAuthTab('login')">
+                            <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+                        </button>
+                        <button class="btn btn-neon btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#authModal" onclick="switchAuthTab('signup')">
+                            Sign Up
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+         2. HERO SECTION (OWL CAROUSEL + CANVAS PARTICLES)
+         ========================================================================== -->
+    <section id="home" class="hero-section">
+        <canvas id="hero-canvas"></canvas>
+        <div class="container position-relative" style="z-index: 2;">
+            <div class="owl-carousel owl-theme" id="heroOwlCarousel">
+                <!-- Hero slaydlari JS orqali dinamik generatsiya qilinadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. GAME CATEGORIES & 4. MAIN STORE (30 TA O'YIN)
+         ========================================================================== -->
+    <section id="categories-section" class="section-padding">
+        <div class="container">
+            <div class="section-title-wrap reveal-item">
+                <div>
+                    <h2 class="section-title">O‘YIN KATEGORIYALARI</h2>
+                    <p class="section-subtitle">O‘zingiz yoqtirgan janrni tanlang va eng sara o‘yinlarni kashf eting</p>
+                </div>
+                <span class="badge bg-dark border border-success text-success px-3 py-2">Jami: 30 ta rasmiy o‘yin</span>
+            </div>
+
+            <!-- 10 ta Kategoriya tugmalari -->
+            <div class="category-pills-wrapper reveal-item" id="categoryPillsContainer">
+                <button class="cat-pill active" data-category="All"><i class="fa-solid fa-border-all"></i> Barchasi (30)</button>
+                <button class="cat-pill" data-category="Shooters"><i class="fa-solid fa-crosshairs"></i> Shooters</button>
+                <button class="cat-pill" data-category="Strategy"><i class="fa-solid fa-chess"></i> Strategy</button>
+                <button class="cat-pill" data-category="Action"><i class="fa-solid fa-fire"></i> Action</button>
+                <button class="cat-pill" data-category="Adventure"><i class="fa-solid fa-compass"></i> Adventure</button>
+                <button class="cat-pill" data-category="RPG"><i class="fa-solid fa-dragon"></i> RPG</button>
+                <button class="cat-pill" data-category="Racing"><i class="fa-solid fa-flag-checkered"></i> Racing</button>
+                <button class="cat-pill" data-category="Horror"><i class="fa-solid fa-ghost"></i> Horror</button>
+                <button class="cat-pill" data-category="Survival"><i class="fa-solid fa-campground"></i> Survival</button>
+                <button class="cat-pill" data-category="Sports"><i class="fa-solid fa-futbol"></i> Sports</button>
+                <button class="cat-pill" data-category="Simulation"><i class="fa-solid fa-plane"></i> Simulation</button>
+            </div>
+
+            <!-- 7. SEARCH VA FILTER PANELI -->
+            <div id="store-section" class="filter-glass-bar reveal-item">
+                <div class="row g-3 align-items-center">
+                    <div class="col-lg-4 col-md-6">
+                        <label class="form-label small text-muted mb-1">O‘yin nomi bo‘yicha qidirish</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-dark border-success text-success"><i class="fa-solid fa-search"></i></span>
+                            <input type="text" id="storeSearchInput" class="form-control form-control-gaming" placeholder="Masalan: Cyberpunk 2077, Elden Ring...">
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label small text-muted mb-1">Developer bo‘yicha filter</label>
+                        <select id="developerFilterSelect" class="form-select form-select-gaming">
+                            <option value="All">Barcha Developerlar</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <label class="form-label small text-muted mb-1">Saralash (Narx / Reyting)</label>
+                        <select id="sortFilterSelect" class="form-select form-select-gaming">
+                            <option value="default">Tavsiya etilgan (Default)</option>
+                            <option value="price-asc">Eng arzon o‘yinlar (Narx ↑)</option>
+                            <option value="price-desc">Eng qimmat o‘yinlar (Narx ↓)</option>
+                            <option value="rating-desc">Eng yuqori reytingli (★)</option>
+                            <option value="name-asc">Nomi bo‘yicha (A - Z)</option>
+                        </select>
+                    </div>
+                    <div class="col-lg-2 col-md-6 d-flex align-items-end">
+                        <button id="resetFiltersBtn" class="btn btn-outline-neon w-100 mt-md-4">
+                            <i class="fa-solid fa-rotate-left me-1"></i> Tozalash
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Natijalar soni -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span id="resultsCountText" class="text-muted small">Ko‘rsatilmoqda: <strong class="text-white">30</strong> ta o‘yin</span>
+                <span id="activeCategoryLabel" class="small" style="color: var(--neon-green);">Kategoriya: Barchasi</span>
+            </div>
+
+            <!-- 30 TA O'YIN GRID -->
+            <div class="row g-4" id="gamesCatalogGrid">
+                <!-- Game Cardlar JS orqali yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         9. QO'SHIMCHA SECTIONLAR (SPECIAL OFFERS, BEST SELLERS, TOP RATED, NEW RELEASES)
+         ========================================================================== -->
+    <section class="section-padding" style="background: rgba(12, 18, 14, 0.7); border-top: 1px solid var(--border-glass); border-bottom: 1px solid var(--border-glass);">
+        <div class="container">
+            <!-- SPECIAL OFFERS -->
+            <div class="section-title-wrap reveal-item">
+                <div>
+                    <h2 class="section-title">MAXSUS CHEGIRMALAR <span style="color: var(--neon-green);">(SPECIAL OFFERS)</span></h2>
+                    <p class="section-subtitle">Haftalik katta chegirmalar va eksklyuziv aksiyalar</p>
+                </div>
+            </div>
+            <div class="owl-carousel owl-theme mb-5" id="specialOffersCarousel"></div>
+
+            <!-- BEST SELLERS & TOP RATED TABS -->
+            <div id="top-games-section" class="pt-3">
+                <div class="section-title-wrap reveal-item">
+                    <div>
+                        <h2 class="section-title">TOP O‘YINLAR VA REYTINGLAR</h2>
+                        <p class="section-subtitle">Eng ko‘p sotilgan, eng yuqori baholangan va yangi qo‘shilgan o‘yinlar</p>
+                    </div>
+                    <ul class="nav nav-pills gap-2" id="extraSectionsTab" role="tablist">
+                        <li class="nav-item">
+                            <button class="cat-pill active" data-bs-toggle="pill" data-bs-target="#tab-bestsellers" type="button">
+                                <i class="fa-solid fa-trophy"></i> Best Sellers
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="cat-pill" data-bs-toggle="pill" data-bs-target="#tab-toprated" type="button">
+                                <i class="fa-solid fa-star"></i> Top Rated Games
+                            </button>
+                        </li>
+                        <li class="nav-item" id="new-releases-section">
+                            <button class="cat-pill" data-bs-toggle="pill" data-bs-target="#tab-newreleases" type="button">
+                                <i class="fa-solid fa-bolt"></i> New Releases
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="cat-pill" data-bs-toggle="pill" data-bs-target="#tab-recently" type="button">
+                                <i class="fa-solid fa-clock"></i> Recently Added
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-content mt-4">
+                    <div class="tab-pane fade show active" id="tab-bestsellers">
+                        <div class="row g-4" id="bestSellersGrid"></div>
+                    </div>
+                    <div class="tab-pane fade" id="tab-toprated">
+                        <div class="row g-4" id="topRatedGrid"></div>
+                    </div>
+                    <div class="tab-pane fade" id="tab-newreleases">
+                        <div class="row g-4" id="newReleasesGrid"></div>
+                    </div>
+                    <div class="tab-pane fade" id="tab-recently">
+                        <div class="row g-4" id="recentlyAddedGrid"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         ABOUT GAMING STORE & ANIMATED COUNTERS
+         ========================================================================== -->
+    <section id="about-section" class="section-padding">
+        <div class="container">
+            <div class="about-glass-card reveal-item">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <span class="hero-badge"><i class="fa-solid fa-shield-halved me-1"></i> Rasmiy Raqamli Do‘kon</span>
+                        <h2 class="section-title mb-3">NEXUSPLAY HAQIDA</h2>
+                        <p class="text-muted mb-3" style="line-height: 1.7;">
+                            <strong>NEXUSPLAY</strong> — bu geymerlar uchun yaratilgan zamonaviy raqamli o‘yinlar platformasi. Biz dunyoning yetakchi studiyalari (Valve, Rockstar Games, CD PROJEKT RED, FromSoftware, EA Sports va boshqalar) tomonidan yaratilgan eng sara PC o‘yinlarni tezkor, xavfsiz va qulay narxlarda taqdim etamiz.
+                        </p>
+                        <div class="row g-3 mt-2">
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 text-white small">
+                                    <i class="fa-solid fa-circle-check" style="color: var(--neon-green);"></i> Tezkor raqamli kalit va yuklash
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 text-white small">
+                                    <i class="fa-solid fa-circle-check" style="color: var(--neon-green);"></i> 24/7 Geymerlar qo‘llab-quvvatlovi
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 text-white small">
+                                    <i class="fa-solid fa-circle-check" style="color: var(--neon-green);"></i> Haftalik 75% gacha chegirmalar
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex align-items-center gap-2 text-white small">
+                                    <i class="fa-solid fa-circle-check" style="color: var(--neon-green);"></i> Bulutli saqlash va yutuqlar tizimi
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="row g-3" id="countersContainer">
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <div class="stat-number" data-target="30">0</div>
+                                    <div class="text-muted small mt-1">Rasmiy AAA O‘yinlar</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <div class="stat-number" data-target="145000">0</div>
+                                    <div class="text-muted small mt-1">Faol Geymerlar</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <div class="stat-number" data-target="10">0</div>
+                                    <div class="text-muted small mt-1">O‘yin Janrlari</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <div class="stat-number" data-target="99">0</div>
+                                    <div class="text-muted small mt-1">% Ijobiy Sharhlar</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER
+         ========================================================================== -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom border-secondary border-opacity-25">
+                <div class="col-lg-4">
+                    <a class="navbar-brand brand-font mb-3" href="#home">
+                        <div class="brand-icon-box"><i class="fa-brands fa-steam-symbol"></i></div>
+                        <span>NEXUS<span style="color: var(--neon-green);">PLAY</span></span>
+                    </a>
+                    <p class="text-muted small" style="line-height: 1.6;">
+                        Steam ruhidagi zamonaviy raqamli o‘yinlar ekotizimi. Sevimli o‘yinlaringizni bir joyda to‘plang, do‘stlaringiz bilan o‘ynang va yangi olamlarni kashf qiling.
+                    </p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="#home" class="icon-action-btn"><i class="fa-brands fa-discord"></i></a>
+                        <a href="#home" class="icon-action-btn"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#home" class="icon-action-btn"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#home" class="icon-action-btn"><i class="fa-brands fa-twitch"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-white fw-bold mb-3">Navigatsiya</h6>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#store-section" class="footer-link">Store</a>
+                    <a href="#categories-section" class="footer-link">Categories</a>
+                    <a href="#top-games-section" class="footer-link">Top Games</a>
+                    <a href="#about-section" class="footer-link">About</a>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <h6 class="text-white fw-bold mb-3">Mashhur Janrlar</h6>
+                    <a href="#categories-section" class="footer-link" onclick="filterByCategory('Shooters')">Shooters & FPS</a>
+                    <a href="#categories-section" class="footer-link" onclick="filterByCategory('RPG')">Open World RPG</a>
+                    <a href="#categories-section" class="footer-link" onclick="filterByCategory('Racing')">Racing & Simulators</a>
+                    <a href="#categories-section" class="footer-link" onclick="filterByCategory('Strategy')">Strategy & Tactics</a>
+                    <a href="#categories-section" class="footer-link" onclick="filterByCategory('Horror')">Horror & Survival</a>
+                </div>
+                <div class="col-lg-3">
+                    <h6 class="text-white fw-bold mb-3">Yangiliklarga Obuna</h6>
+                    <p class="text-muted small">Yangi relizlar va maxsus chegirmalar haqida birinchi bo‘lib biling.</p>
+                    <form id="newsletterForm" class="d-flex gap-2">
+                        <input type="email" required class="form-control form-control-gaming form-control-sm" placeholder="Email manzilingiz">
+                        <button type="submit" class="btn btn-neon btn-sm px-3"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center pt-4 text-muted small">
+                <p class="mb-2 mb-sm-0">© 2025 NEXUSPLAY Gaming Store. Barcha huquqlar himoyalangan.</p>
+                <p class="mb-0">Barcha savdo belgilari tegishli egalariga tegishli.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         8. GAME DETAILS MODAL (BATAFSIL O'YIN OYNASI)
+         ========================================================================== -->
+    <div class="modal fade" id="gameDetailsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content modal-content-gaming">
+                <div class="modal-header modal-header-gaming">
+                    <h5 class="modal-title brand-font" id="modalGameTitle">O‘yin nomi</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="gameDetailsModalBody">
+                    <!-- JS orqali to'ldiriladi -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         6. SHOPPING CART OFFCANVAS (SAVATCHA)
+         ========================================================================== -->
+    <div class="offcanvas offcanvas-end offcanvas-gaming" tabindex="-1" id="cartOffcanvas">
+        <div class="offcanvas-header offcanvas-header-gaming">
+            <h5 class="offcanvas-title brand-font"><i class="fa-solid fa-cart-shopping me-2" style="color: var(--neon-green);"></i>SAVATCHA</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div id="cartItemsContainer" class="flex-grow-1 overflow-auto pe-1">
+                <!-- Savatchadagi o'yinlar JS orqali chiqadi -->
+            </div>
+            <div class="border-top border-secondary border-opacity-25 pt-3 mt-3">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-muted">Mahsulotlar soni:</span>
+                    <strong id="cartTotalItemsText">0 ta</strong>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="fs-6 fw-bold">Umumiy narx:</span>
+                    <span class="fs-4 fw-bold" style="color: var(--neon-green);" id="cartTotalPriceText">$0.00</span>
+                </div>
+                <button id="checkoutBtn" class="btn btn-neon w-100 py-2 mb-2">
+                    <i class="fa-solid fa-credit-card me-2"></i> Checkout (Xarid qilish)
+                </button>
+                <button id="clearCartBtn" class="btn btn-outline-secondary btn-sm w-100">
+                    Savatchani tozalash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         WISHLIST OFFCANVAS (SEVIMLILAR)
+         ========================================================================== -->
+    <div class="offcanvas offcanvas-end offcanvas-gaming" tabindex="-1" id="wishlistOffcanvas">
+        <div class="offcanvas-header offcanvas-header-gaming">
+            <h5 class="offcanvas-title brand-font"><i class="fa-solid fa-heart me-2 text-danger"></i>WISHLIST</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="wishlistItemsContainer">
+                <!-- Wishlist elementlari JS orqali chiqadi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         LOGIN / SIGN UP MODAL
+         ========================================================================== -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-gaming">
+                <div class="modal-header modal-header-gaming">
+                    <h5 class="modal-title brand-font">NEXUS<span style="color: var(--neon-green);">PLAY</span> ACCOUNT</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="d-flex gap-2 mb-4">
+                        <button type="button" id="tabLoginBtn" class="btn btn-neon flex-grow-1" onclick="switchAuthTab('login')">Login</button>
+                        <button type="button" id="tabSignupBtn" class="btn btn-outline-neon flex-grow-1" onclick="switchAuthTab('signup')">Sign Up</button>
+                    </div>
+                    <form id="authForm">
+                        <div id="signupUsernameGroup" class="mb-3 d-none">
+                            <label class="form-label small text-muted">Gamer Nickname</label>
+                            <input type="text" id="authUsername" class="form-control form-control-gaming" placeholder="Masalan: CyberWolf_UZ">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted">Email manzil</label>
+                            <input type="email" id="authEmail" required class="form-control form-control-gaming" placeholder="gamer@nexusplay.uz">
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small text-muted">Parol</label>
+                            <input type="password" id="authPassword" required class="form-control form-control-gaming" placeholder="••••••••">
+                        </div>
+                        <button type="submit" id="authSubmitBtn" class="btn btn-neon w-100 py-2">Kirish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT RECEIPT MODAL -->
+    <div class="modal fade" id="checkoutSuccessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-gaming text-center p-4">
+                <div class="mb-3">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 72px; height: 72px; background: rgba(0,255,102,0.15); border: 2px solid var(--neon-green); color: var(--neon-green); font-size: 2rem;">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                </div>
+                <h4 class="brand-font text-white mb-2">XARID MUVAFFAQIYATLI YAKUNLANDI!</h4>
+                <p class="text-muted small mb-3">O‘yinlar sizning NEXUSPLAY kutubxonangizga qo‘shildi va faollashtirish kalitlari tayyor.</p>
+                <div id="receiptSummaryBox" class="sys-req-box text-start mb-4"></div>
+                <button type="button" class="btn btn-neon w-100" data-bs-dismiss="modal">Ajoyib, rahmat!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT KUTUBXONALARI (jQuery, Bootstrap 5, Owl Carousel)
+         ========================================================================== -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <script>
+        /* ==========================================================================
+           5. DATA.JS - BARCHA 30 TA REAL O'YIN MA'LUMOTLARI VA FALLBACK COVER GENERATOR
+           ========================================================================== */
+        
+        // Har bir o'yin uchun rasm yuklanmasa avtomatik chiroyli SVG poster yasovchi funksiya
+        function generateFallbackCover(title, category, dev) {
+            const palettes = {
+                'Shooters': ['#101c14', '#00ff66'],
+                'Strategy': ['#121d1a', '#00e5ff'],
+                'Action': ['#1c1410', '#ff6b00'],
+                'Adventure': ['#101c18', '#00ff9d'],
+                'RPG': ['#181224', '#b84dff'],
+                'Racing': ['#1c1014', '#ff2a5f'],
+                'Horror': ['#170f12', '#ff3b5c'],
+                'Survival': ['#121f14', '#4dff88'],
+                'Sports': ['#0f1c16', '#00ff66'],
+                'Simulation': ['#101822', '#38bdf8']
+            };
+            const [bg, accent] = palettes[category] || ['#16251b', '#00ff66'];
+            const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeDev = dev.replace(/&/g, '&amp;');
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="338" viewBox="0 0 600 338">
+                    <defs>
+                        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="${bg}"/>
+                            <stop offset="100%" stop-color="#090c09"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="338" fill="url(#g)"/>
+                    <circle cx="510" cy="70" r="140" fill="${accent}" fill-opacity="0.12"/>
+                    <rect x="28" y="28" width="120" height="28" rx="6" fill="${accent}" fill-opacity="0.2" stroke="${accent}" stroke-width="1"/>
+                    <text x="88" y="47" fill="${accent}" font-family="Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="middle">${category.toUpperCase()}</text>
+                    <text x="30" y="245" fill="#ffffff" font-family="Arial, sans-serif" font-size="26" font-weight="bold">${safeTitle}</text>
+                    <text x="30" y="278" fill="#9eb3a4" font-family="Arial, sans-serif" font-size="15">${safeDev} • NEXUSPLAY EDITION</text>
+                    <line x1="30" y1="300" x2="570" y2="300" stroke="${accent}" stroke-opacity="0.4" stroke-width="2"/>
+                </svg>
+            `;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // Barcha 30 ta o'yin ro'yxati (Aniq tartibda, takrorlanishsiz, haqiqiy Steam AppID rasmlari bilan)
+        const GAMES_DATA = [
+            {
+                id: 1,
+                title: "Counter-Strike 2",
+                developer: "Valve",
+                publisher: "Valve",
+                price: 0,
+                oldPrice: null,
+                discount: null,
+                rating: 4.8,
+                reviewsCount: "7,850,000",
+                size: "85 GB",
+                category: "Shooters",
+                releaseDate: "27 Sentabr, 2023",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+                featured: true,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Yigirma yildan ortiq vaqt davomida Counter-Strike dunyo bo‘ylab millionlab o‘yinchilarning mahoratini sinovdan o‘tkazib kelmoqda. Source 2 dvigatelida yangilangan CS2 — realistik tutun fizikasi, yangilangan xaritalar va yuqori aniqlikdagi taktik otishmalar.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel Core i5-750 / AMD Ryzen 5", ram: "8 GB RAM", gpu: "NVIDIA GTX 1060 / AMD RX 580", storage: "85 GB SSD" }
+            },
+            {
+                id: 2,
+                title: "PUBG: BATTLEGROUNDS",
+                developer: "KRAFTON, Inc.",
+                publisher: "KRAFTON, Inc.",
+                price: 0,
+                oldPrice: null,
+                discount: null,
+                rating: 4.4,
+                reviewsCount: "2,340,000",
+                size: "40 GB",
+                category: "Shooters",
+                releaseDate: "21 Dekabr, 2017",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "100 nafar o‘yinchi ulkan orolga tushadi va oxirgi tirik qolgan g‘olib bo‘ladi. Qurollar toping, transport vositalarini boshqaring va strategik joylashuv orqali g‘alaba qozoning.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-4430 / AMD FX-6300", ram: "8 GB RAM", gpu: "NVIDIA GeForce GTX 960 2GB", storage: "40 GB" }
+            },
+            {
+                id: 3,
+                title: "Call of Duty: Modern Warfare III",
+                developer: "Sledgehammer Games",
+                publisher: "Activision",
+                price: 69.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.3,
+                reviewsCount: "142,000",
+                size: "149 GB",
+                category: "Shooters",
+                releaseDate: "10 Noyabr, 2023",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2519060/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: true,
+                recentlyAdded: false,
+                description: "Kapitan Prays va Task Force 141 jamoasi eng xavfli dushman Vladimir Makarovga qarshi kurashadi. Dinamik multiplayer xaritalar va ochiq dunyo Zombies rejimi.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel Core i5-6600 / AMD Ryzen 5 1400", ram: "12 GB RAM", gpu: "NVIDIA GTX 1060 / Radeon RX 580", storage: "149 GB SSD" }
+            },
+            {
+                id: 4,
+                title: "DOOM Eternal",
+                developer: "id Software",
+                publisher: "Bethesda Softworks",
+                price: 39.99,
+                oldPrice: 59.99,
+                discount: "-33%",
+                rating: 4.9,
+                reviewsCount: "168,500",
+                size: "80 GB",
+                category: "Shooters",
+                releaseDate: "20 Mart, 2020",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Jahannam qo‘shinlari Yerga bostirib kirdi. DOOM Slayer sifatida tezkor harakatlar, og‘ir qurollar va aql bovar qilmas saundtrek ostida insoniyatni qutqaring.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5 @ 3.3 GHz / Ryzen 3", ram: "8 GB RAM", gpu: "NVIDIA GTX 1060 (6GB)", storage: "80 GB" }
+            },
+            {
+                id: 5,
+                title: "Rainbow Six Siege",
+                developer: "Ubisoft Montreal",
+                publisher: "Ubisoft",
+                price: 19.99,
+                oldPrice: 29.99,
+                discount: "-33%",
+                rating: 4.6,
+                reviewsCount: "1,080,000",
+                size: "61 GB",
+                category: "Shooters",
+                releaseDate: "1 Dekabr, 2015",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/359550/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Yuqori aniqlikdagi 5v5 taktik janglar. Devorlarni portlating, maxsus gadjetlardan foydalaning va jamoaviy strategiya asosida raqiblarni mag‘lub eting.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-2500K / AMD FX-8120", ram: "8 GB RAM", gpu: "NVIDIA GTX 670 / AMD HD 7970", storage: "61 GB" }
+            },
+            {
+                id: 6,
+                title: "Valorant",
+                developer: "Riot Games",
+                publisher: "Riot Games",
+                price: 0,
+                oldPrice: null,
+                discount: null,
+                rating: 4.7,
+                reviewsCount: "920,000",
+                size: "35 GB",
+                category: "Shooters",
+                releaseDate: "2 Iyun, 2020",
+                image: "https://placehold.co/600x338/101c14/00ff66?text=VALORANT+%E2%80%A2+RIOT+GAMES",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: true,
+                description: "5v5 qahramonlarga asoslangan taktik otishma. Aniq o‘q uzish mahorati va noyob agent qobiliyatlarini birlashtirib, 13 raundda g‘alaba qozoning.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel Core i3-4150 / Ryzen 3 1200", ram: "4 GB RAM", gpu: "GeForce GT 730 / Radeon R7 240", storage: "35 GB" }
+            },
+            {
+                id: 7,
+                title: "Dota 2",
+                developer: "Valve",
+                publisher: "Valve",
+                price: 0,
+                oldPrice: null,
+                discount: null,
+                rating: 4.8,
+                reviewsCount: "2,210,000",
+                size: "60 GB",
+                category: "Strategy",
+                releaseDate: "9 Iyul, 2013",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Har kuni millionlab o‘yinchilar 120 dan ortiq qahramonlardan birini tanlab 5v5 jangga kirishadi. Chuqur strategiya va cheksiz imkoniyatlar dunyosi.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Dual core from Intel or AMD at 2.8 GHz", ram: "4 GB RAM", gpu: "NVIDIA GeForce 8600/9600GT", storage: "60 GB" }
+            },
+            {
+                id: 8,
+                title: "Civilization VI",
+                developer: "Firaxis Games",
+                publisher: "2K",
+                price: 29.99,
+                oldPrice: 59.99,
+                discount: "-50%",
+                rating: 4.7,
+                reviewsCount: "225,000",
+                size: "23 GB",
+                category: "Strategy",
+                releaseDate: "21 Oktabr, 2016",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/289070/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Tosh asridan axborot asrigacha o‘z imperiyangizni quring. Urush olib boring, diplomatiya yuriting, madaniyatni rivojlantiring va tarixdagi eng buyuk sivilizatsiyani yarating.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i3 2.5 Ghz / AMD Phenom II", ram: "4 GB RAM", gpu: "1 GB DirectX 11 Video Card", storage: "23 GB" }
+            },
+            {
+                id: 9,
+                title: "Age of Empires IV",
+                developer: "Relic Entertainment",
+                publisher: "Xbox Game Studios",
+                price: 39.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.6,
+                reviewsCount: "54,000",
+                size: "50 GB",
+                category: "Strategy",
+                releaseDate: "28 Oktabr, 2021",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1466860/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Tarixiy janglar markazida bo‘ling! O‘rta asrlarning qudratli sivilizatsiyalarini boshqaring, qal'alar quring va ulkan armiyalarga qo‘mondonlik qiling.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-6300U / AMD Ryzen 5 2400G", ram: "8 GB RAM", gpu: "Intel HD 520 / Radeon RX Vega 11", storage: "50 GB" }
+            },
+            {
+                id: 10,
+                title: "Total War: WARHAMMER III",
+                developer: "CREATIVE ASSEMBLY",
+                publisher: "SEGA",
+                price: 59.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.5,
+                reviewsCount: "76,000",
+                size: "120 GB",
+                category: "Strategy",
+                releaseDate: "17 Fevral, 2022",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1142710/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: true,
+                description: "Total War: WARHAMMER trilogiyasining epik yakuni. Minglab jangchilardan iborat afsonaviy qo‘shinlarni boshqarib, Xaos olamini zabt eting.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel i5 / Ryzen 5 series", ram: "8 GB RAM", gpu: "Nvidia GTX 900 / AMD RX 400 series", storage: "120 GB" }
+            },
+            {
+                id: 11,
+                title: "Red Dead Redemption 2",
+                developer: "Rockstar Games",
+                publisher: "Rockstar Games",
+                price: 59.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "540,000",
+                size: "150 GB",
+                category: "Action",
+                releaseDate: "5 Dekabr, 2019",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg",
+                featured: true,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Amerika, 1899-yil. Artur Morgan va Van der Linde to‘dasining Yovvoyi G‘arbdagi unutilmas sarguzashtlari, omon qolish va sadoqat haqidagi shoh asar.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i7-4770K / AMD Ryzen 5 1500X", ram: "12 GB RAM", gpu: "Nvidia GeForce GTX 1060 6GB", storage: "150 GB" }
+            },
+            {
+                id: 12,
+                title: "Grand Theft Auto V",
+                developer: "Rockstar North",
+                publisher: "Rockstar Games",
+                price: 29.99,
+                oldPrice: 39.99,
+                discount: "-25%",
+                rating: 4.8,
+                reviewsCount: "1,680,000",
+                size: "110 GB",
+                category: "Action",
+                releaseDate: "14 Aprel, 2015",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Los-Santosning quyoshli ko‘chalarida uch nafar jinoyatchining katta o‘g‘riliklar rejalari va GTA Online'ning cheksiz ko‘p o‘yinchili dunyosi.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5 3470 / AMD X8 FX-8350", ram: "8 GB RAM", gpu: "NVIDIA GTX 660 2GB / AMD HD 7870", storage: "110 GB" }
+            },
+            {
+                id: 13,
+                title: "Cyberpunk 2077",
+                developer: "CD PROJEKT RED",
+                publisher: "CD PROJEKT RED",
+                price: 29.99,
+                oldPrice: 59.99,
+                discount: "-50%",
+                rating: 4.8,
+                reviewsCount: "675,000",
+                size: "70 GB",
+                category: "RPG",
+                releaseDate: "10 Dekabr, 2020",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg",
+                featured: true,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Night City — kuch, hashamat va tana modifikatsiyalariga berilgan megapolis. Yollanma jangchi V sifatida abadiylik kaliti bo‘lgan noyob implantni qo‘lga kiriting.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Core i7-6700 / Ryzen 5 1600", ram: "12 GB RAM", gpu: "GeForce GTX 1060 6GB / Radeon RX 580", storage: "70 GB SSD" }
+            },
+            {
+                id: 14,
+                title: "The Witcher 3",
+                developer: "CD PROJEKT RED",
+                publisher: "CD PROJEKT RED",
+                price: 9.99,
+                oldPrice: 39.99,
+                discount: "-75%",
+                rating: 4.9,
+                reviewsCount: "715,000",
+                size: "50 GB",
+                category: "RPG",
+                releaseDate: "18 May, 2015",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Riviyalik Geralt — yollanma maxluq ovchisi sifatida urush vayron qilgan ulkan ochiq dunyoda Bashorat farzandi Cirini topishingiz kerak.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-7400 / Ryzen 5 1600", ram: "8 GB RAM", gpu: "Nvidia GTX 1070 / Radeon RX 480", storage: "50 GB" }
+            },
+            {
+                id: 15,
+                title: "Elden Ring",
+                developer: "FromSoftware Inc.",
+                publisher: "Bandai Namco",
+                price: 59.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "690,000",
+                size: "60 GB",
+                category: "RPG",
+                releaseDate: "25 Fevral, 2022",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg",
+                featured: true,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Hidetaka Miyazaki va George R.R. Martin hamkorligida yaratilgan dark-fantasy RPG. Lands Between bo‘ylab sayohat qiling va Elden Lord unvoniga erishing.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel Core i5-8400 / AMD Ryzen 3 3300X", ram: "12 GB RAM", gpu: "NVIDIA GTX 1060 3GB / RX 580 4GB", storage: "60 GB" }
+            },
+            {
+                id: 16,
+                title: "Hogwarts Legacy",
+                developer: "Avalanche Software",
+                publisher: "Warner Bros. Games",
+                price: 59.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.7,
+                reviewsCount: "198,000",
+                size: "85 GB",
+                category: "Adventure",
+                releaseDate: "10 Fevral, 2023",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: true,
+                recentlyAdded: false,
+                description: "1800-yillardagi Hogwarts sehrgarlik maktabida o‘z hikoyangizni yozing. Sehrli damlamalar tayyorlang, afsunlarni o‘rganing va qadimiy sirni oching.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-6600 / AMD Ryzen 5 1400", ram: "16 GB RAM", gpu: "NVIDIA GeForce GTX 960 4GB", storage: "85 GB SSD" }
+            },
+            {
+                id: 17,
+                title: "Forza Horizon 5",
+                developer: "Playground Games",
+                publisher: "Xbox Game Studios",
+                price: 29.99,
+                oldPrice: 59.99,
+                discount: "-50%",
+                rating: 4.8,
+                reviewsCount: "178,000",
+                size: "110 GB",
+                category: "Racing",
+                releaseDate: "9 Noyabr, 2021",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Meksikaning rang-barang va doim o‘zgarib turuvchi ochiq dunyosida yuzlab eng mashhur superkarlar rulida cheksiz poygalardan zavqlaning.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel i5-4460 / AMD Ryzen 3 1200", ram: "8 GB RAM", gpu: "NVidia GTX 970 / AMD RX 470", storage: "110 GB" }
+            },
+            {
+                id: 18,
+                title: "Need for Speed Unbound",
+                developer: "Criterion Games",
+                publisher: "Electronic Arts",
+                price: 13.99,
+                oldPrice: 69.99,
+                discount: "-80%",
+                rating: 4.3,
+                reviewsCount: "31,000",
+                size: "50 GB",
+                category: "Racing",
+                releaseDate: "2 Dekabr, 2022",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1846380/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: true,
+                description: "Lakeshore ko‘chalarida vaqtga qarshi poyga o‘ynang, politsiyadan qoching va o‘z avtomobilingizni noyob ko‘cha san'ati uslubida tyuning qiling.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Ryzen 5 2600 / Core i5-8600", ram: "8 GB RAM", gpu: "RX 570 / GTX 1050 Ti", storage: "50 GB" }
+            },
+            {
+                id: 19,
+                title: "Assetto Corsa",
+                developer: "Kunos Simulazioni",
+                publisher: "Kunos Simulazioni",
+                price: 19.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.8,
+                reviewsCount: "98,000",
+                size: "30 GB",
+                category: "Racing",
+                releaseDate: "19 Dekabr, 2014",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/244210/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Eng realistik fizika dvigateliga ega avtosimulyator. Lazer bilan skanerlangan mashhur trassalar va afsonaviy poyga avtomobillari.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "AMD Athlon X2 2.8 GHZ / Intel Core 2 Duo", ram: "6 GB RAM", gpu: "DirectX 10.1 (AMD Radeon HD 6450)", storage: "30 GB" }
+            },
+            {
+                id: 20,
+                title: "F1 25",
+                developer: "Codemasters",
+                publisher: "Electronic Arts",
+                price: 69.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.6,
+                reviewsCount: "18,400",
+                size: "80 GB",
+                category: "Racing",
+                releaseDate: "30 May, 2025",
+                image: "https://placehold.co/600x338/1c1014/ff2a5f?text=EA+SPORTS+F1+25+%E2%80%A2+CODEMASTERS",
+                featured: false,
+                bestSeller: false,
+                newRelease: true,
+                recentlyAdded: true,
+                description: "2025-yilgi FIA Formula One World Championship rasmiy o‘yini. Yangilangan aerodinamika, My Team karyera rejimi va realistik ob-havo sharoitlari.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel Core i5-9600K / AMD Ryzen 5 2600X", ram: "16 GB RAM", gpu: "NVIDIA GTX 1660 Ti / RX 590", storage: "80 GB SSD" }
+            },
+            {
+                id: 21,
+                title: "Resident Evil 4",
+                developer: "CAPCOM Co., Ltd.",
+                publisher: "CAPCOM Co., Ltd.",
+                price: 39.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "145,000",
+                size: "67 GB",
+                category: "Horror",
+                releaseDate: "24 Mart, 2023",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Omon qolish shunchaki boshlanishi. Maxsus agent Leon S. Kennedy Prezidentning o‘g‘irlangan qizini qutqarish uchun Yevropaning sirli qishlog‘iga yo‘l oladi.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "AMD Ryzen 3 1200 / Intel Core i5-7500", ram: "8 GB RAM", gpu: "AMD Radeon RX 560 / NVIDIA GTX 1050 Ti", storage: "67 GB" }
+            },
+            {
+                id: 22,
+                title: "Phasmophobia",
+                developer: "Kinetic Games",
+                publisher: "Kinetic Games",
+                price: 19.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.8,
+                reviewsCount: "560,000",
+                size: "21 GB",
+                category: "Horror",
+                releaseDate: "18 Sentabr, 2020",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/739630/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "4 kishilik onlayn kooperativ psixologik horror. Paranormal hodisalar sodir bo‘layotgan joylarga kirib, arvoh turini aniqlash uchun dalillar to‘plang.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-4590 / AMD Ryzen 5 2600", ram: "8 GB RAM", gpu: "NVIDIA GTX 970 / AMD Radeon R9 390", storage: "21 GB" }
+            },
+            {
+                id: 23,
+                title: "Sons of the Forest",
+                developer: "Endnight Games Ltd",
+                publisher: "Newnight",
+                price: 29.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.6,
+                reviewsCount: "192,000",
+                size: "20 GB",
+                category: "Survival",
+                releaseDate: "22 Fevral, 2024",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: true,
+                recentlyAdded: false,
+                description: "Yo‘qolgan milliarderni qidirish uchun uzoq orolga yuborilganingizda, o‘zingizni kanniballar makonida topasiz. Boshpana quring, qurol yasang va omon qoling.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "INTEL CORE I5-8400 / AMD RYZEN 3 3300X", ram: "12 GB RAM", gpu: "NVIDIA GeForce GTX 1060 3GB", storage: "20 GB SSD" }
+            },
+            {
+                id: 24,
+                title: "Subnautica",
+                developer: "Unknown Worlds",
+                publisher: "Unknown Worlds",
+                price: 29.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "245,000",
+                size: "20 GB",
+                category: "Survival",
+                releaseDate: "23 Yanvar, 2018",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/264710/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "O‘zga sayyoradagi ulkan suvosti okeaniga sho‘ng‘ing. Marjon riflari, suvosti g‘orlarini o‘rganing, suvosti kemalari yasang va sirli ekotizimda tirik qoling.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Haswell 2 cores / 4 threads @ 2.5Ghz", ram: "4 GB RAM", gpu: "Intel HD 4600 or equivalent", storage: "20 GB" }
+            },
+            {
+                id: 25,
+                title: "Minecraft",
+                developer: "Mojang Studios",
+                publisher: "Xbox Game Studios",
+                price: 29.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "1,450,000",
+                size: "4 GB",
+                category: "Adventure",
+                releaseDate: "18 Noyabr, 2011",
+                image: "https://placehold.co/600x338/101c18/00ff9d?text=MINECRAFT+%E2%80%A2+JAVA+%26+BEDROCK",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Cheksiz bloklar dunyosini kashf eting va oddiy uylardan tortib ulkan qasrlargacha hamma narsani quring. Survival yoki Creative rejimida o‘ynang.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel Core i5-4690 / AMD A10-7800", ram: "8 GB RAM", gpu: "GeForce 700 Series / AMD Radeon Rx 200", storage: "4 GB SSD" }
+            },
+            {
+                id: 26,
+                title: "Euro Truck Simulator 2",
+                developer: "SCS Software",
+                publisher: "SCS Software",
+                price: 19.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "590,000",
+                size: "25 GB",
+                category: "Simulation",
+                releaseDate: "18 Oktabr, 2012",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/227300/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Yevropaning 60 dan ortiq shaharlari bo‘ylab muhim yuklarni yetkazib beruvchi yuk mashinasi haydovchisi sifatida yo‘lga chiqing va o‘z transport kompaniyangizni rivojlantiring.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i5-6400 / AMD Ryzen 3 1200", ram: "8 GB RAM", gpu: "NVIDIA GeForce GTX 660 / AMD Radeon RX 460", storage: "25 GB" }
+            },
+            {
+                id: 27,
+                title: "Microsoft Flight Simulator",
+                developer: "Asobo Studio",
+                publisher: "Xbox Game Studios",
+                price: 59.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.6,
+                reviewsCount: "64,000",
+                size: "130 GB",
+                category: "Simulation",
+                releaseDate: "18 Avgust, 2020",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250410/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: true,
+                description: "Yengil samolyotlardan tortib ulkan laynerlargacha boshqaring. Real vaqtdagi ob-havo va sun'iy yo‘ldosh xaritalari asosida butun Yer sharini uchib aylaning.",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "Intel i5-4460 / AMD Ryzen 3 1200", ram: "8 GB RAM", gpu: "NVIDIA GTX 770 / AMD Radeon RX 570", storage: "130 GB" }
+            },
+            {
+                id: 28,
+                title: "The Sims 4",
+                developer: "Maxis",
+                publisher: "Electronic Arts",
+                price: 0,
+                oldPrice: null,
+                discount: null,
+                rating: 4.5,
+                reviewsCount: "165,000",
+                size: "26 GB",
+                category: "Simulation",
+                releaseDate: "2 Sentabr, 2014",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222670/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "O‘z virtual odamlaringizni yarating, ularning fe'l-atvorini shakllantiring, orzuingizdagi uyni loyihalang va hayotiy hikoyalarni boshqaring.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel Core i3-3220 / AMD Ryzen 3 1200", ram: "4 GB RAM", gpu: "NVIDIA GeForce 6600 / ATI Radeon X1300", storage: "26 GB" }
+            },
+            {
+                id: 29,
+                title: "EA SPORTS FC 25",
+                developer: "EA Canada & EA Romania",
+                publisher: "Electronic Arts",
+                price: 69.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.2,
+                reviewsCount: "48,000",
+                size: "100 GB",
+                category: "Sports",
+                releaseDate: "27 Sentabr, 2024",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2669320/header.jpg",
+                featured: false,
+                bestSeller: false,
+                newRelease: true,
+                recentlyAdded: true,
+                description: "5v5 Rush rejimi, FC IQ taktik boshqaruvi va dunyoning eng nufuzli futbol ligalari hamda 19,000 dan ortiq litsenziyalangan futbolchilar bilan g‘alaba sari!",
+                sysReq: { os: "Windows 10/11 64-bit", cpu: "AMD Ryzen 5 1600 / Intel Core i5 6600k", ram: "8 GB RAM", gpu: "AMD RX 570 / Nvidia GTX 1050 Ti", storage: "100 GB" }
+            },
+            {
+                id: 30,
+                title: "God of War",
+                developer: "Santa Monica Studio",
+                publisher: "PlayStation PC LLC",
+                price: 49.99,
+                oldPrice: null,
+                discount: null,
+                rating: 4.9,
+                reviewsCount: "112,000",
+                size: "70 GB",
+                category: "Action",
+                releaseDate: "14 Yanvar, 2022",
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg",
+                featured: false,
+                bestSeller: true,
+                newRelease: false,
+                recentlyAdded: false,
+                description: "Olimp xudolaridan olgan qasosini ortda qoldirgan Kratos endi Skandinaviya xudolari va maxluqlari olamida o‘g‘li Atreusga omon qolishni o‘rgatadi.",
+                sysReq: { os: "Windows 10 64-bit", cpu: "Intel i5-2500k / AMD Ryzen 3 1200", ram: "8 GB RAM", gpu: "NVIDIA GTX 960 (4 GB) / AMD R9 290X", storage: "70 GB" }
+            }
+        ];
+
+        /* ==========================================================================
+           6. SCRIPT.JS - ASOSIY INTERAKTIV MANTIQ, CART, WISHLIST VA FILTRLAR
+           ========================================================================== */
+        
+        // Global State (localStorage bilan sinxron)
+        let cart = JSON.parse(localStorage.getItem('nexusplay_cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('nexusplay_wishlist')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('nexusplay_user')) || null;
+
+        let activeCategory = 'All';
+        let searchQuery = '';
+        let selectedDeveloper = 'All';
+        let sortOption = 'default';
+
+        // Narxni chiroyli formatlash ($0 -> Free)
+        function formatPrice(price) {
+            return price === 0 ? 'Free' : `$${price.toFixed(2)}`;
+        }
+
+        // Toast xabarnoma ko'rsatish (alert() o'rniga)
+        function showToast(message, icon = 'fa-circle-check') {
+            const toastId = 'toast-' + Date.now();
+            const toastHtml = `
+                <div id="${toastId}" class="gaming-toast">
+                    <i class="fa-solid ${icon}" style="color: var(--neon-green); font-size: 1.2rem;"></i>
+                    <div class="small fw-medium">${message}</div>
+                </div>
+            `;
+            $('#custom-toast-container').append(toastHtml);
+            setTimeout(() => {
+                $(`#${toastId}`).fadeOut(300, function() { $(this).remove(); });
+            }, 3000);
+        }
+
+        // Bitta Game Card HTML shablonini yaratish
+        function createGameCardHTML(game, colClass = 'col-xl-3 col-lg-4 col-md-6') {
+            const isWishlisted = wishlist.includes(game.id);
+            const fallbackUrl = generateFallbackCover(game.title, game.category, game.developer);
+            const priceHTML = game.price === 0 
+                ? `<span class="price-free">Free</span>`
+                : `<div>${game.oldPrice ? `<span class="old-price">$${game.oldPrice.toFixed(2)}</span>` : ''}<span class="price-value">$${game.price.toFixed(2)}</span></div>`;
+
+            return `
+                <div class="${colClass} reveal-item revealed">
+                    <div class="game-card">
+                        <div class="game-img-wrapper">
+                            <img src="${game.image}" alt="${game.title}" loading="lazy" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                            <span class="card-cat-badge">${game.category}</span>
+                            ${game.discount ? `<span class="card-discount-badge">${game.discount}</span>` : ''}
+                            <button class="wishlist-card-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${game.id})" title="Wishlist">
+                                <i class="${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                            </button>
+                        </div>
+                        <div class="game-card-body">
+                            <h5 class="game-title" onclick="openGameDetails(${game.id})" title="${game.title}">${game.title}</h5>
+                            <div class="game-meta-info">
+                                <div><span class="text-white-50">Dev:</span> ${game.developer}</div>
+                                <div><span class="text-white-50">Pub:</span> ${game.publisher}</div>
+                            </div>
+                            <div class="game-stats-row">
+                                <span class="star-rating"><i class="fa-solid fa-star me-1"></i>${game.rating}</span>
+                                <span class="game-size-tag"><i class="fa-solid fa-hard-drive me-1"></i>${game.size}</span>
+                            </div>
+                            <div class="game-price-row">
+                                ${priceHTML}
+                            </div>
+                            <div class="card-actions-grid">
+                                <button class="btn-card-cart" onclick="addToCart(${game.id})">
+                                    <i class="fa-solid fa-cart-plus me-1"></i> Add to Cart
+                                </button>
+                                <button class="btn-card-details" onclick="openGameDetails(${game.id})" title="Batafsil ma'lumot">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Hero Carousel slaydlarini chizish
+        function renderHeroCarousel() {
+            const featuredGames = GAMES_DATA.filter(g => g.featured);
+            const $heroCarousel = $('#heroOwlCarousel');
+            $heroCarousel.empty();
+
+            featuredGames.forEach(game => {
+                const fallbackUrl = generateFallbackCover(game.title, game.category, game.developer);
+                const priceDisplay = game.price === 0 ? 'FREE TO PLAY' : `$${game.price.toFixed(2)}`;
+                $heroCarousel.append(`
+                    <div class="hero-slide-card">
+                        <img src="${game.image}" alt="${game.title}" class="hero-bg-img" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                        <div class="hero-overlay"></div>
+                        <div class="hero-content">
+                            <span class="hero-badge"><i class="fa-solid fa-fire me-1"></i> TAVSIYA ETILADIGAN • ${game.category}</span>
+                            <h1 class="hero-title">${game.title}</h1>
+                            <p class="hero-desc">${game.description}</p>
+                            <div class="d-flex flex-wrap align-items-center gap-3">
+                                <span class="hero-price-tag me-2">${priceDisplay}</span>
+                                <button class="btn btn-neon px-4 py-2" onclick="buyNow(${game.id})">
+                                    <i class="fa-solid fa-bolt me-1"></i> Buy Now
+                                </button>
+                                <button class="btn btn-outline-neon px-4 py-2" onclick="openGameDetails(${game.id})">
+                                    View Details
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            $heroCarousel.owlCarousel({
+                items: 1,
+                loop: true,
+                margin: 20,
+                autoplay: true,
+                autoplayTimeout: 5500,
+                autoplayHoverPause: true,
+                smartSpeed: 800,
+                dots: true,
+                nav: false
+            });
+        }
+
+        // Special Offers Carousel chizish
+        function renderSpecialOffers() {
+            const discountedGames = GAMES_DATA.filter(g => g.discount !== null);
+            const $carousel = $('#specialOffersCarousel');
+            $carousel.empty();
+
+            discountedGames.forEach(game => {
+                const isWishlisted = wishlist.includes(game.id);
+                const fallbackUrl = generateFallbackCover(game.title, game.category, game.developer);
+                $carousel.append(`
+                    <div class="item py-2">
+                        <div class="game-card">
+                            <div class="game-img-wrapper">
+                                <img src="${game.image}" alt="${game.title}" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                                <span class="card-cat-badge">${game.category}</span>
+                                <span class="card-discount-badge">${game.discount} CHEGIRMA</span>
+                                <button class="wishlist-card-btn ${isWishlisted ? 'active' : ''}" onclick="toggleWishlist(${game.id})">
+                                    <i class="${isWishlisted ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+                                </button>
+                            </div>
+                            <div class="game-card-body">
+                                <h5 class="game-title" onclick="openGameDetails(${game.id})">${game.title}</h5>
+                                <div class="game-meta-info">${game.developer}</div>
+                                <div class="game-price-row">
+                                    <div>
+                                        <span class="old-price">$${game.oldPrice.toFixed(2)}</span>
+                                        <span class="price-value">$${game.price.toFixed(2)}</span>
+                                    </div>
+                                    <span class="star-rating small"><i class="fa-solid fa-star"></i> ${game.rating}</span>
+                                </div>
+                                <div class="card-actions-grid">
+                                    <button class="btn-card-cart" onclick="addToCart(${game.id})"><i class="fa-solid fa-cart-plus me-1"></i> Add to Cart</button>
+                                    <button class="btn-card-details" onclick="openGameDetails(${game.id})">Details</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `);
+            });
+
+            $carousel.owlCarousel({
+                loop: true,
+                margin: 20,
+                autoplay: true,
+                autoplayTimeout: 4500,
+                dots: true,
+                responsive: {
+                    0: { items: 1 },
+                    576: { items: 2 },
+                    992: { items: 3 },
+                    1200: { items: 4 }
+                }
+            });
+        }
+
+        // Qo'shimcha bo'limlarni to'ldirish (Best Sellers, Top Rated, New Releases, Recently Added)
+        function renderExtraSections() {
+            const bestSellers = GAMES_DATA.filter(g => g.bestSeller).slice(0, 8);
+            const topRated = [...GAMES_DATA].sort((a, b) => b.rating - a.rating).slice(0, 8);
+            const newReleases = GAMES_DATA.filter(g => g.newRelease);
+            const recentlyAdded = GAMES_DATA.filter(g => g.recentlyAdded);
+
+            $('#bestSellersGrid').html(bestSellers.map(g => createGameCardHTML(g)).join(''));
+            $('#topRatedGrid').html(topRated.map(g => createGameCardHTML(g)).join(''));
+            $('#newReleasesGrid').html(newReleases.map(g => createGameCardHTML(g)).join(''));
+            $('#recentlyAddedGrid').html(recentlyAdded.map(g => createGameCardHTML(g)).join(''));
+        }
+
+        // Developer Select ro'yxatini to'ldirish
+        function populateDeveloperFilter() {
+            const developers = [...new Set(GAMES_DATA.map(g => g.developer))].sort();
+            const $select = $('#developerFilterSelect');
+            developers.forEach(dev => {
+                $select.append(`<option value="${dev}">${dev}</option>`);
+            });
+        }
+
+        // Asosiy Store Gridni filtrlash va chizish
+        function renderMainStore() {
+            let filtered = GAMES_DATA.filter(game => {
+                const matchesCat = activeCategory === 'All' || game.category === activeCategory;
+                const matchesDev = selectedDeveloper === 'All' || game.developer === selectedDeveloper;
+                const matchesSearch = game.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      game.developer.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      game.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesDev && matchesSearch;
+            });
+
+            // Saralash
+            if (sortOption === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortOption === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortOption === 'rating-desc') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (sortOption === 'name-asc') {
+                filtered.sort((a, b) => a.title.localeCompare(b.title));
+            }
+
+            $('#resultsCountText').html(`Ko‘rsatilmoqda: <strong class="text-white">${filtered.length}</strong> ta o‘yin`);
+            $('#activeCategoryLabel').text(`Kategoriya: ${activeCategory}`);
+
+            const $grid = $('#gamesCatalogGrid');
+            if (filtered.length === 0) {
+                $grid.html(`
+                    <div class="col-12 text-center py-5">
+                        <i class="fa-solid fa-ghost fa-3x text-muted mb-3"></i>
+                        <h5 class="text-white">Hech qanday o‘yin topilmadi</h5>
+                        <p class="text-muted small">Qidiruv so‘zini o‘zgartiring yoki filtrlarni tozalang.</p>
+                        <button class="btn btn-outline-neon btn-sm" onclick="resetAllFilters()">Filtrlarni tozalash</button>
+                    </div>
+                `);
+                return;
+            }
+
+            $grid.html(filtered.map(game => createGameCardHTML(game)).join(''));
+        }
+
+        // Kategoriya bo'yicha filtrlash funksiyasi
+        function filterByCategory(category) {
+            activeCategory = category;
+            $('.category-pills-wrapper .cat-pill').removeClass('active');
+            $(`.category-pills-wrapper .cat-pill[data-category="${category}"]`).addClass('active');
+            renderMainStore();
+        }
+
+        // Barcha filtrlarni tozalash
+        function resetAllFilters() {
+            activeCategory = 'All';
+            searchQuery = '';
+            selectedDeveloper = 'All';
+            sortOption = 'default';
+
+            $('#storeSearchInput').val('');
+            $('#navbarSearchInput').val('');
+            $('#developerFilterSelect').val('All');
+            $('#sortFilterSelect').val('default');
+            $('.category-pills-wrapper .cat-pill').removeClass('active');
+            $('.category-pills-wrapper .cat-pill[data-category="All"]').addClass('active');
+            renderMainStore();
+        }
+
+        /* ==========================================================================
+           GAME DETAILS MODAL FUNKSIYASI
+           ========================================================================== */
+        function openGameDetails(gameId) {
+            const game = GAMES_DATA.find(g => g.id === gameId);
+            if (!game) return;
+
+            const fallbackUrl = generateFallbackCover(game.title, game.category, game.developer);
+            const isWishlisted = wishlist.includes(game.id);
+            const priceText = game.price === 0 ? 'Free to Play' : `$${game.price.toFixed(2)}`;
+
+            $('#modalGameTitle').text(game.title);
+            $('#gameDetailsModalBody').html(`
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <img src="${game.image}" alt="${game.title}" class="w-100 rounded-3 border border-success border-opacity-25 mb-3" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                        <h6 class="text-white fw-bold mb-2">O‘yin haqida tavsif</h6>
+                        <p class="text-muted small" style="line-height: 1.65;">${game.description}</p>
+                        
+                        <h6 class="text-white fw-bold mt-4 mb-2"><i class="fa-solid fa-microchip me-2" style="color: var(--neon-green);"></i>System Requirements (Tizim talablari)</h6>
+                        <div class="sys-req-box">
+                            <div class="row g-2">
+                                <div class="col-sm-6"><span class="text-muted">OS:</span> <span class="text-white">${game.sysReq.os}</span></div>
+                                <div class="col-sm-6"><span class="text-muted">Processor:</span> <span class="text-white">${game.sysReq.cpu}</span></div>
+                                <div class="col-sm-6"><span class="text-muted">Memory:</span> <span class="text-white">${game.sysReq.ram}</span></div>
+                                <div class="col-sm-6"><span class="text-muted">Graphics:</span> <span class="text-white">${game.sysReq.gpu}</span></div>
+                                <div class="col-12"><span class="text-muted">Storage:</span> <span class="text-white">${game.sysReq.storage}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="sys-req-box h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-secondary border-opacity-25">
+                                    <span class="badge bg-success bg-opacity-25 text-success border border-success">${game.category}</span>
+                                    <span class="star-rating"><i class="fa-solid fa-star"></i> ${game.rating} (${game.reviewsCount})</span>
+                                </div>
+                                <ul class="list-unstyled small d-flex flex-column gap-2 mb-4">
+                                    <li class="d-flex justify-content-between"><span class="text-muted">Developer:</span> <strong class="text-white">${game.developer}</strong></li>
+                                    <li class="d-flex justify-content-between"><span class="text-muted">Publisher:</span> <strong class="text-white">${game.publisher}</strong></li>
+                                    <li class="d-flex justify-content-between"><span class="text-muted">Release Date:</span> <strong class="text-white">${game.releaseDate}</strong></li>
+                                    <li class="d-flex justify-content-between"><span class="text-muted">Game Size:</span> <strong class="text-white">${game.size}</strong></li>
+                                </ul>
+                            </div>
+                            <div>
+                                <div class="p-3 rounded-3 mb-3 text-center" style="background: rgba(0,255,102,0.08); border: 1px solid rgba(0,255,102,0.25);">
+                                    <div class="small text-muted">O‘yin narxi</div>
+                                    ${game.oldPrice ? `<span class="old-price">$${game.oldPrice.toFixed(2)}</span>` : ''}
+                                    <span class="fs-3 fw-bold" style="color: var(--neon-green);">${priceText}</span>
+                                </div>
+                                <button class="btn btn-neon w-100 py-2 mb-2" onclick="addToCart(${game.id})">
+                                    <i class="fa-solid fa-cart-plus me-2"></i> Add to Cart
+                                </button>
+                                <button class="btn btn-outline-neon w-100 py-2" onclick="toggleWishlist(${game.id}); openGameDetails(${game.id});">
+                                    <i class="${isWishlisted ? 'fa-solid text-danger' : 'fa-regular'} fa-heart me-2"></i> ${isWishlisted ? 'Wishlistdan o‘chirish' : 'Wishlistga qo‘shish'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `);
+
+            const modal = bootstrap.Modal.getOrCreateInstance(document.getElementById('gameDetailsModal'));
+            modal.show();
+        }
+
+        /* ==========================================================================
+           SHOPPING CART FUNKSIYALARI (localStorage bilan)
+           ========================================================================== */
+        function saveCart() {
+            localStorage.setItem('nexusplay_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(gameId) {
+            const game = GAMES_DATA.find(g => g.id === gameId);
+            if (!game) return;
+
+            const existing = cart.find(item => item.id === gameId);
+            if (existing) {
+                existing.qty += 1;
+                showToast(`"${game.title}" soni oshirildi (${existing.qty} ta)`);
+            } else {
+                cart.push({ id: game.id, qty: 1 });
+                showToast(`"${game.title}" savatchaga qo‘shildi!`);
+            }
+            saveCart();
+        }
+
+        function buyNow(gameId) {
+            addToCart(gameId);
+            const offcanvas = bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('cartOffcanvas'));
+            offcanvas.show();
+        }
+
+        function changeCartQty(gameId, delta) {
+            const item = cart.find(i => i.id === gameId);
+            if (!item) return;
+
+            item.qty += delta;
+            if (item.qty <= 0) {
+                removeFromCart(gameId);
+            } else {
+                saveCart();
+            }
+        }
+
+        function removeFromCart(gameId) {
+            cart = cart.filter(item => item.id !== gameId);
+            saveCart();
+            showToast("O‘yin savatchadan o‘chirildi", "fa-trash");
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            $('.cart-count-badge').text(totalCount);
+            $('#cartTotalItemsText').text(`${totalCount} ta`);
+
+            const $container = $('#cartItemsContainer');
+            if (cart.length === 0) {
+                $container.html(`
+                    <div class="text-center py-5">
+                        <i class="fa-solid fa-cart-arrow-down fa-3x text-muted mb-3"></i>
+                        <h6 class="text-white">Savatchangiz bo‘sh</h6>
+                        <p class="text-muted small">Do‘kondan o‘zingizga yoqqan o‘yinlarni tanlang!</p>
+                    </div>
+                `);
+                $('#cartTotalPriceText').text('$0.00');
+                return;
+            }
+
+            let totalPrice = 0;
+            let html = '';
+
+            cart.forEach(cartItem => {
+                const game = GAMES_DATA.find(g => g.id === cartItem.id);
+                if (!game) return;
+                const itemSubtotal = game.price * cartItem.qty;
+                totalPrice += itemSubtotal;
+                const fallbackUrl = generateFallbackCover(game.title, game.category, game.developer);
+
+                html += `
+                    <div class="cart-item-row">
+                        <img src="${game.image}" alt="${game.title}" class="cart-item-img" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                        <div class="flex-grow-1 overflow-hidden">
+                            <div class="fw-bold text-white text-truncate small">${game.title}</div>
+                            <div class="small" style="color: var(--neon-green);">${game.price === 0 ? 'Free' : '$' + game.price.toFixed(2)}</div>
+                            <div class="d-flex align-items-center gap-2 mt-1">
+                                <button class="qty-btn" onclick="changeCartQty(${game.id}, -1)">-</button>
+                                <span class="small fw-bold px-1">${cartItem.qty}</span>
+                                <button class="qty-btn" onclick="changeCartQty(${game.id}, 1)">+</button>
+                            </div>
+                        </div>
+                        <button class="btn btn-sm text-danger" onclick="removeFromCart(${game.id})" title="O‘chirish">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            $container.html(html);
+            $('#cartTotalPriceText').text(`$${totalPrice.toFixed(2)}`);
+        }
+
+        /* ==========================================================================
+           WISHLIST FUNKSIYALARI (localStorage bilan)
+           ========================================================================== */
+        function toggleWishlist(gameId) {
+            const game = GAMES_DATA.find(g => g.id === gameId);
+            if (!game) return;
+
+            if (wishlist.includes(gameId)) {
+                wishlist = wishlist.filter(id => id !== gameId);
+                showToast(`"${game.title}" Wishlistdan olib tashlandi`, "fa-heart-crack");
+            } else {
+                wishlist.push(gameId);
+                showToast(`"${game.title}" Wishlistga saqlandi!`, "fa-heart");
+            }
+
+            localStorage.setItem('nexusplay_wishlist', JSON.stringify(wishlist));
+            updateWishlistUI();
+            renderMainStore();
+            renderExtraSections();
+        }
+
+        function updateWishlistUI() {
+            $('.wishlist-count-badge').text(wishlist.length);
+            const $container = $('#wishlistItemsContainer');
+
+            if (wishlist.length === 0) {
+                $container.html(`
+                    <div class="text-center py-5">
+                        <i class="fa-regular fa-heart fa-3x text-muted mb-3"></i>
+                        <h6 class="text-white">Wishlist bo‘sh</h6>
+                        <p class="text-muted small">Yoqtirgan o‘yinlaringizdagi yurakcha belgisini bosing.</p>
+                    </div>
+                `);
+                return;
+            }
+
+            let html = '';
+            wishlist.forEach(id => {
+                const game = GAMES_DATA.find(g => g.id === id);
+                if (!game) return;
+                const fallbackUrl = generateFallbackCover(game.title, game.category, game.developer);
+                html += `
+                    <div class="cart-item-row">
+                        <img src="${game.image}" alt="${game.title}" class="cart-item-img" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                        <div class="flex-grow-1 overflow-hidden">
+                            <div class="fw-bold text-white text-truncate small">${game.title}</div>
+                            <div class="small" style="color: var(--neon-green);">${formatPrice(game.price)}</div>
+                            <button class="btn btn-neon btn-sm py-0 px-2 mt-1" style="font-size: 0.72rem;" onclick="addToCart(${game.id})">
+                                + Savatchaga
+                            </button>
+                        </div>
+                        <button class="btn btn-sm text-danger" onclick="toggleWishlist(${game.id})" title="O‘chirish">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            $container.html(html);
+        }
+
+        /* ==========================================================================
+           AUTH (LOGIN / SIGN UP DEMO)
+           ========================================================================== */
+        let authMode = 'login';
+        function switchAuthTab(mode) {
+            authMode = mode;
+            if (mode === 'signup') {
+                $('#tabSignupBtn').removeClass('btn-outline-neon').addClass('btn-neon');
+                $('#tabLoginBtn').removeClass('btn-neon').addClass('btn-outline-neon');
+                $('#signupUsernameGroup').removeClass('d-none');
+                $('#authSubmitBtn').text('Ro‘yxatdan o‘tish');
+            } else {
+                $('#tabLoginBtn').removeClass('btn-outline-neon').addClass('btn-neon');
+                $('#tabSignupBtn').removeClass('btn-neon').addClass('btn-outline-neon');
+                $('#signupUsernameGroup').addClass('d-none');
+                $('#authSubmitBtn').text('Kirish');
+            }
+        }
+
+        function updateAuthNavbar() {
+            if (currentUser) {
+                $('#authButtonsGroup').html(`
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="badge bg-dark border border-success text-success px-3 py-2">
+                            <i class="fa-solid fa-user-astronaut me-1"></i> ${currentUser.username}
+                        </span>
+                        <button class="btn btn-outline-danger btn-sm" onclick="logoutUser()" title="Chiqish">
+                            <i class="fa-solid fa-power-off"></i>
+                        </button>
+                    </div>
+                `);
+            }
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem('nexusplay_user');
+            location.reload();
+        }
+
+        /* ==========================================================================
+           CANVAS.JS - HERO NEON PARTICLE NETWORK EFFECT (FAKAT VIZUAL EFFEKT UCHUN)
+           ========================================================================== */
+        function initHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+
+            function resize() {
+                width = canvas.width = canvas.offsetWidth;
+                height = canvas.height = canvas.offsetHeight;
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            for (let i = 0; i < 45; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    vy: (Math.random() - 0.5) * 0.6,
+                    r: Math.random() * 2 + 1
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                particles.forEach((p, idx) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = '#00ff66';
+                    ctx.fill();
+
+                    for (let j = idx + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(0, 255, 102, ${1 - dist / 130})`;
+                            ctx.lineWidth = 0.6;
+                            ctx.stroke();
+                        }
+                    }
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        /* ==========================================================================
+           ANIMATED COUNTERS & SCROLL REVEAL
+           ========================================================================== */
+        function initScrollAnimations() {
+            let countersStarted = false;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        if (entry.target.contains(document.getElementById('countersContainer')) && !countersStarted) {
+                            countersStarted = true;
+                            $('.stat-number').each(function() {
+                                const $this = $(this);
+                                const target = parseInt($this.attr('data-target'), 10);
+                                $({ countNum: 0 }).animate({ countNum: target }, {
+                                    duration: 1800,
+                                    easing: 'swing',
+                                    step: function() {
+                                        $this.text(Math.floor(this.countNum).toLocaleString());
+                                    },
+                                    complete: function() {
+                                        $this.text(target.toLocaleString() + (target === 99 ? '%' : '+'));
+                                    }
+                                });
+                            });
+                        }
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+        }
+
+        /* ==========================================================================
+           SAHIFA YUKLANGANDA ISHGA TUSHIRISH
+           ========================================================================== */
+        $(document).ready(function() {
+            // Loading screen yopish
+            setTimeout(() => {
+                $('#loader-wrapper').css({ opacity: 0, visibility: 'hidden' });
+            }, 550);
+
+            // Boshlang'ich renderlar
+            initHeroCanvas();
+            renderHeroCarousel();
+            populateDeveloperFilter();
+            renderMainStore();
+            renderSpecialOffers();
+            renderExtraSections();
+            updateCartUI();
+            updateWishlistUI();
+            updateAuthNavbar();
+            initScrollAnimations();
+
+            // Navbar scroll effekti
+            $(window).on('scroll', function() {
+                if ($(this).scrollTop() > 40) {
+                    $('.navbar-gaming').addClass('scrolled');
+                } else {
+                    $('.navbar-gaming').removeClass('scrolled');
+                }
+            });
+
+            // Kategoriya tugmalari bosilganda
+            $('#categoryPillsContainer').on('click', '.cat-pill', function() {
+                const cat = $(this).attr('data-category');
+                filterByCategory(cat);
+            });
+
+            // Jonli qidiruv (Navbar va Store inputlari sinxron)
+            $('#navbarSearchInput').on('input', function() {
+                searchQuery = $(this).val();
+                $('#storeSearchInput').val(searchQuery);
+                renderMainStore();
+            });
+
+            $('#storeSearchInput').on('input', function() {
+                searchQuery = $(this).val();
+                $('#navbarSearchInput').val(searchQuery);
+                renderMainStore();
+            });
+
+            // Developer va Saralash selectlari
+            $('#developerFilterSelect').on('change', function() {
+                selectedDeveloper = $(this).val();
+                renderMainStore();
+            });
+
+            $('#sortFilterSelect').on('change', function() {
+                sortOption = $(this).val();
+                renderMainStore();
+            });
+
+            // Filtrlarni tozalash tugmasi
+            $('#resetFiltersBtn').on('click', resetAllFilters);
+
+            // Savatchani tozalash
+            $('#clearCartBtn').on('click', function() {
+                if (cart.length === 0) return;
+                cart = [];
+                saveCart();
+                showToast("Savatcha tozalandi", "fa-broom");
+            });
+
+            // Checkout tugmasi
+            $('#checkoutBtn').on('click', function() {
+                if (cart.length === 0) {
+                    showToast("Savatchangiz bo‘sh! Avval o‘yin tanlang.", "fa-circle-exclamation");
+                    return;
+                }
+
+                let total = 0;
+                let itemsListHtml = '<ul class="list-unstyled mb-2 small">';
+                cart.forEach(item => {
+                    const game = GAMES_DATA.find(g => g.id === item.id);
+                    if (game) {
+                        const sub = game.price * item.qty;
+                        total += sub;
+                        itemsListHtml += `<li class="d-flex justify-content-between mb-1"><span>${game.title} (x${item.qty})</span><strong class="text-white">$${sub.toFixed(2)}</strong></li>`;
+                    }
+                });
+                itemsListHtml += `</ul><div class="border-top border-secondary pt-2 d-flex justify-content-between"><span>To‘langan summa:</span><strong style="color: var(--neon-green);">$${total.toFixed(2)}</strong></div>`;
+
+                $('#receiptSummaryBox').html(itemsListHtml);
+
+                // Cart offcanvasni yopib, Receipt modalni ochish
+                const cartOffcanvasEl = document.getElementById('cartOffcanvas');
+                const cartOffcanvas = bootstrap.Offcanvas.getInstance(cartOffcanvasEl);
+                if (cartOffcanvas) cartOffcanvas.hide();
+
+                cart = [];
+                saveCart();
+
+                const successModal = bootstrap.Modal.getOrCreateInstance(document.getElementById('checkoutSuccessModal'));
+                successModal.show();
+            });
+
+            // Auth form yuborilishi
+            $('#authForm').on('submit', function(e) {
+                e.preventDefault();
+                const email = $('#authEmail').val().trim();
+                const usernameInput = $('#authUsername').val().trim();
+                const username = (authMode === 'signup' && usernameInput) ? usernameInput : email.split('@')[0];
+
+                currentUser = { username, email };
+                localStorage.setItem('nexusplay_user', JSON.stringify(currentUser));
+                updateAuthNavbar();
+
+                const authModal = bootstrap.Modal.getInstance(document.getElementById('authModal'));
+                if (authModal) authModal.hide();
+                showToast(`Xush kelibsiz, ${username}!`);
+            });
+
+            // Newsletter form
+            $('#newsletterForm').on('submit', function(e) {
+                e.preventDefault();
+                $(this)[0].reset();
+                showToast("Obuna bo‘lganingiz uchun rahmat! Chegirmalar haqida xabar beramiz.");
+            });
+        });
+    </script>
+</body>
+</html>
